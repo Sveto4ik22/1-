@@ -1,0 +1,55 @@
+<script>
+  let storedPassword = "67778456786786767"; 
+  
+  let isLoggedIn = false;
+  
+  function login() {
+    var password = document.getElementById("password-input").value;
+    if (password === storedPassword) {
+      isLoggedIn = true;
+      document.getElementById("login-form").style.display = "none";
+      document.getElementById("chat-form").style.display = "block";
+      document.getElementById("chat-window").innerHTML = "<h2>Good job! You logged in successfully!</h2>";
+    } else {
+      document.getElementById("password-input").style.color = "red";
+      alert("Incorrect password. Please try again.");
+    }
+  }
+  
+  function sendMessage() {
+    if (!isLoggedIn) {
+      alert("Please log in first.");
+      return;
+    }
+    
+    var message = document.getElementById("message-input").value;
+    document.getElementById("chat-window").innerHTML += <p>[You]: ${message}</p>;
+    
+    // Add your desired response logic here
+    var response = This is a response: ${message};
+    document.getElementById("chat-window").innerHTML += <p>[Response]: ${response}</p>;
+    document.getElementById("message-input").value = "";
+  }
+  
+  function restart() {
+    isLoggedIn = false;
+    document.getElementById("login-form").style.display = "block";
+    document.getElementById("chat-form").style.display = "none";
+    document.getElementById("password-input").value = "";
+    document.getElementById("password-input").style.color = "black";
+    document.getElementById("chat-window").innerHTML = "";
+  }
+</script>
+<!-- Add this to the HTML body -->
+<div id="login-form">
+  <input id="password-input" type="password" placeholder="Enter password">
+  <button onclick="login()">Login</button>
+</div>
+<div id="chat-form" style="display: none;">
+  <div id="chat-window">
+    <!-- Chat window HTML here -->
+  </div>
+  <input id="message-input" type="text" placeholder="Type a message...">
+  <button onclick="sendMessage()">Send</button>
+  <button onclick="restart()">Restart</button>
+</div>
